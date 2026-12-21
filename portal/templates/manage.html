@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<small>Faculty workspace</small>
+<h1>{{ course }}</h1>
+<div class="grid">
+<section><h2>Course tests</h2>
+{% for exam in course.exams.all %}<a class="row" href="{% url 'edit' course.pk exam.pk %}">{{ exam.title }} · {{ exam.published|yesno:"Published,Draft" }}</a>{% endfor %}
+<a class="btn" href="{% url 'new' course.pk %}">Create test</a></section>
+<section><h2>Private study materials</h2>
+{% for item in course.materials.all %}<a class="row" href="{% url 'material' item.pk %}">{{ item.title }} ↓</a>{% endfor %}
+<p>PDF only, up to 10 MB. Active students can download immediately.</p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_div }}<button>Upload PDF</button></form></section>
+</div>
+{% endblock %}

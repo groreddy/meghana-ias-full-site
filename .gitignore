@@ -28,3 +28,13 @@ app/plugins/impeccable-live.client.ts
 src/plugins/impeccable-live.client.ts
 # impeccable-live-ignore-end
 .impeccable/
+
+__pycache__/
+*.py[cod]
+*.sqlite3*
+.env*
+.venv/
+.local-key
+documents/
+private/
+staticfiles/

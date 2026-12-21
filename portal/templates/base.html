@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title|default:"Learning portal" }} | Meghana IAS Academy</title>
+<link rel="stylesheet" href="/portal.css">
+</head>
+<body>
+<header><nav>
+<a href="/" class="brand">Meghana <span>IAS Academy</span></a>
+{% if user.is_authenticated %}
+<a href="/portal/">My portal</a>
+{% if user.is_staff %}<a href="/admin/">Admin</a>{% endif %}
+<form action="/logout/" method="post">{% csrf_token %}<button class="quiet">Sign out</button></form>
+{% else %}<a href="/">Back to site</a>{% endif %}
+</nav></header>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

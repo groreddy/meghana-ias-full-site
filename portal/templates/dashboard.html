@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<small>{{ user.username }}</small>
+<h1>My learning</h1>
+{% if teaching %}
+<h2>Teaching</h2>
+<div class="grid">{% for course in teaching %}
+<section><h3>{{ course }}</h3><a href="{% url 'manage' course.pk %}">Manage materials and tests →</a></section>
+{% endfor %}</div>
+{% endif %}
+<h2>My courses</h2>
+<div class="grid">
+{% for course in courses %}
+<section><small>Enrolled</small><h3>{{ course }}</h3>
+<h4>Study materials</h4>
+{% for item in course.materials.all %}<a class="row" href="{% url 'material' item.pk %}">{{ item.title }} ↓ PDF</a>{% empty %}No PDFs yet.{% endfor %}
+<h4>Practice tests</h4>
+{% for exam in course.exams.all %}{% if exam.published and exam.questions.exists %}<a class="row" href="{% url 'take' exam.pk %}">{{ exam.title }} →</a>{% endif %}{% endfor %}
+</section>
+{% empty %}{% if not pending %}<p>No active courses yet. Browse available courses below or <a href="/#daily-quiz">take the free quiz</a>.</p>{% endif %}{% endfor %}
+{% for item in pending %}
+<section><small>Awaiting approval</small><h3>{{ item.course }}</h3><p>Contact the academy for payment instructions or an access update.</p><a href="/#enquiry">Contact academy →</a></section>
+{% endfor %}
+</div>
+{% if available %}
+<h2>Available courses</h2>
+<div class="grid">{% for course in available %}
+<section><small>{% if course.fee %}₹{{ course.fee }} · Pay through the academy{% else %}Free{% endif %}</small><h3>{{ course }}</h3>
+<form method="post" action="{% url 'enroll' course.pk %}">{% csrf_token %}
+<button>{% if course.fee %}Request access{% else %}Enrol now{% endif %}</button></form></section>
+{% endfor %}</div>
+{% endif %}
+<h2 id="results">My results</h2>
+<section>{% for attempt in attempts %}<article><div>{{ attempt.exam }}<br><small>{{ attempt.submitted|date:"d M Y · H:i" }} IST</small></div><strong>{{ attempt.score }} / {{ attempt.total }}</strong></article>
+{% empty %}Your scores will appear here after you submit a course test.{% endfor %}</section>
+{% endblock %}

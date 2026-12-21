@@ -1,0 +1,3 @@
+Use this link within 30 minutes to reset your Meghana IAS Academy password.
+{{ protocol }}://{{ domain }}{% url 'password_reset_confirm' uidb64=uid token=token %}
+If you did not request this, ignore the email.

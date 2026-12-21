@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="compact">
+<small>Learning portal</small>
+<h1>{{ title }}</h1>
+{% if note %}<p>{{ note }}</p>{% endif %}
+{% if form %}<form method="post">{% csrf_token %}
+{{ form.as_div }}
+{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+<button>{{ action }}</button>
+</form>{% elif validlink == False %}<p>This link is invalid or has expired. <a href="/reset/">Request another link</a></p>{% endif %}
+{% if not user.is_authenticated %}
+{% if request.path == '/login/' %}
+<p><a href="/reset/">Forgot password?</a></p>
+<hr><a href="/register/">Create a student account →</a>
+{% else %}
+<p><a href="/login/">Return to sign in</a></p>
+{% if request.path == '/activate/' %}<a href="/register/">Request a new code</a>{% endif %}
+{% endif %}
+{% endif %}
+</section>
+{% endblock %}

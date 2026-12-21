@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<small>{{ course }}</small><h1>Test editor</h1>
+<p>Save a draft to keep working. Select Published to make the test available to enrolled students.</p>
+<form method="post">{% csrf_token %}
+<section>{{ form.as_div }}</section>
+{{ questions.management_form }}{{ questions.non_form_errors }}
+<div id="questions">{% for q in questions %}<section><h3>Question {{ forloop.counter }}</h3>{{ q.as_div }}</section>{% endfor %}</div>
+<template id="blank"><section><h3>New question</h3>{{ questions.empty_form.as_div }}</section></template>
+<button type="button" id="add">Add question</button> <button>Save test</button>
+</form>
+<script>
+const count = document.querySelector('input[name$="-TOTAL_FORMS"]');
+document.querySelector('#add').addEventListener('click', () => {
+  const index = Number(count.value);
+  if (index >= 150) return;
+  const markup = document.querySelector('#blank').innerHTML.replaceAll('__prefix__', index);
+  document.querySelector('#questions').insertAdjacentHTML('beforeend', markup);
+  count.value = index + 1;
+  document.querySelector('#questions section:last-child textarea').focus();
+});
+</script>
+{% endblock %}

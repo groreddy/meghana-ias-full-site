@@ -54,3 +54,7 @@ Users browse the site on mobile or desktop, switch between commission-specific c
 
 - Preserve semantic HTML, visible keyboard focus and responsive layouts.
 - Keep the mobile navigation and tab controls keyboard-operable.
+
+## Learning portal
+
+The Django service adds verified student accounts, course enrolment, manual receipt approval, faculty publishing, private PDFs and independently scored practice attempts. The original landing page, public resource directory, quiz and WhatsApp enquiry remain available to visitors. See [the operator guide](README.md) for setup and access boundaries.

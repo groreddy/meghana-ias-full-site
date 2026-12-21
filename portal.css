@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f8f6f2;color:#252326;font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+header{background:#212123;border-bottom:4px solid #a20c14}
+nav,main{width:min(1080px,92%);margin:auto}
+nav,article{display:flex;align-items:center;gap:18px;justify-content:space-between}
+nav{min-height:76px;flex-wrap:wrap;padding:12px 0}
+nav a,.quiet{color:white;font-size:14px;text-decoration:none}
+.brand{margin-right:auto;font-size:21px;font-weight:800;letter-spacing:-.6px}
+.brand span{color:#ffcf8b}
+.quiet{border:1px solid #aaa;background:none;padding:8px 12px;margin:0}
+main{padding:44px 0 80px}
+h1,h2,h3{line-height:1.18;letter-spacing:-.03em;margin:8px 0 22px}
+h1{font-size:clamp(30px,5vw,44px)}
+h2{margin-top:36px}
+h3{font-size:23px}
+small{color:#8e1018;font-size:12px;font-weight:750;letter-spacing:.06em}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+section,fieldset{min-width:0;padding:clamp(18px,3vw,32px);background:white;border:1px solid #e4dfd8;border-radius:16px;margin:0 0 16px}
+section h2{margin-top:0}
+.compact{max-width:490px;margin:3vh auto;border-top:5px solid #a20c14;box-shadow:0 12px 36px #44220a0a}
+.compact h1{font-size:32px}
+label,legend{font-weight:650;display:block;margin:14px 0 5px}
+input,select,textarea,button,.btn{font:inherit;max-width:100%;border-radius:8px;padding:11px;border:1px solid #b8b5b2}
+input:not([type=radio],[type=checkbox]),textarea,select{width:100%}
+textarea{height:95px}
+input[type=radio],input[type=checkbox]{accent-color:#a20c14}
+a,.errorlist{color:#a20c14;font-weight:650}
+.row,article,.choice{display:block;padding:12px 0;border-bottom:1px solid #eee}
+article{display:flex}
+strong{white-space:nowrap}
+button,.btn{display:inline-block;background:#a20c14;color:white;font-weight:700;cursor:pointer;border:0;margin-top:18px;text-decoration:none;padding-inline:18px}
+button:hover,.btn:hover{background:#750811}
+.helptext,p{color:#575457}
+.helptext{font-size:14px}
+hr{border:0;border-top:1px solid #eee;margin:24px 0}
+@media(max-width:540px){nav{gap:10px}.brand{width:100%}main{padding-top:24px}}

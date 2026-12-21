@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<small>{{ exam.course }}</small><h1>{{ exam.title }}</h1>
+<p>{{ questions|length }} questions · One mark per correct answer · No negative marking</p>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<form method="post">{% csrf_token %}
+{% for q in questions %}
+<fieldset><legend>{{ forloop.counter }}. {{ q.prompt }}</legend>
+{% for option in q.options %}
+<label class="choice"><input required type="radio" name="q{{ q.pk }}" value="{{ forloop.counter }}"> {{ option }}</label>
+{% endfor %}</fieldset>
+{% endfor %}
+<button>Submit and view score</button></form>
+{% endblock %}

@@ -170,3 +170,4 @@ a.notice-item strong { color: var(--red-deep); text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+@media (min-width: 801px) { .nav-links > a.mobile-portal { display:none } }
